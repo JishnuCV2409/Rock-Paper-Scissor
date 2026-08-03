@@ -1,0 +1,83 @@
+#include<iostream>
+#include<cctype>
+#include<ctime>
+#include<cstdlib>
+using namespace std;
+void welcome_user(){
+    cout<<"Welcome to Rock, Paper, Scissors!\n";
+}
+string get_user_input(string valid_choices[]){
+    bool is_valid_choice=false;
+    string user_choice;
+while(!is_valid_choice)
+{
+    cout << "Enter rock, paper, or scissors: ";
+    cin >> user_choice;
+    for(char &c : user_choice)
+        c = tolower(c);
+    for(int i = 0; i < 3; i++)
+    {
+        if(user_choice == valid_choices[i])
+        {
+            is_valid_choice = true;
+            break;
+        }
+    }
+    if(!is_valid_choice)
+        cout << "Invalid choice. Try again.\n";
+}
+return user_choice;
+}
+string get_computer_choice(string valid_choices[],int r){
+     string computer_choice=valid_choices[r];
+      return computer_choice; 
+      }
+string determine_winner(string user_choice,string computer_choice){
+    string result;
+    if(user_choice==computer_choice)
+    result="Draw!";
+    else if(user_choice=="rock"&&computer_choice=="scissors" ||
+    user_choice=="paper"&&computer_choice=="rock"||
+    user_choice=="scissors"&&computer_choice=="paper"){
+    result="You win!";
+    }
+    else{
+    result="You lose!";
+    }
+    return result;
+}
+int main(){
+    string play_again="yes";
+    int computer_score=0;
+    int player_score=0;
+    int i=1;
+    while(i){
+    if(play_again=="yes"){
+    welcome_user();
+    string valid_choices[3] = {"rock", "paper", "scissors"};
+    srand(time(nullptr));
+    int r=rand()%3;
+    cout<<"Your score: "<<player_score<<endl;
+    cout<<"Computer score: "<<computer_score<<endl;
+    string user_choice=get_user_input(valid_choices);
+    string computer_choice=get_computer_choice(valid_choices,r);
+    string result=determine_winner(user_choice,computer_choice);
+    cout<<"You choice:"<<user_choice<<endl;
+    cout<<"Computer Choice:"<<computer_choice<<endl;
+    cout<<"Result:"<<result<<endl;
+    if (result == "You win!") {
+        player_score++;
+    } else if (result == "You lose!") {
+        computer_score++;
+    }
+    cout<<"Do you want to play again? (yes/no):"<<endl;
+    cin>>play_again;
+    for(char c:play_again)
+    c=tolower(c);
+}
+else{
+cout<<"Thanks for playing!"<<endl;
+i=0;
+    }}
+    return 0;
+}
